@@ -7,12 +7,20 @@ on:
 
 jobs:
   build:
-    name: Build ${{ matrix.target }}
-    runs-on: ubuntu-latest
+    name: Build ${{ matrix.config.target }}
+    runs-on: ${{ matrix.config.os }}
     strategy:
       fail-fast: false
       matrix:
-        target: [Win64, Android64, Android32]
+        config:
+          - target: Win64
+            os: ubuntu-latest
+          - target: Android64
+            os: ubuntu-latest
+          - target: Android32
+            os: ubuntu-latest
+          - target: iOS
+            os: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build Mod
@@ -20,8 +28,8 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           sdk: "6.1.0"
-          target: ${{ matrix.target }}
+          target: ${{ matrix.config.target }}
       - uses: actions/upload-artifact@v4
         with:
-          name: gael5soy.texturepack-finder-${{ matrix.target }}.geode
+          name: gael5soy.texturepack-finder-${{ matrix.config.target }}.geode
           path: ${{ steps.build.outputs.build-output }}
