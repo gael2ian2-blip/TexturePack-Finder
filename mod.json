@@ -11,10 +11,11 @@
 	"name": "TexturePack Finder",
 	"developer": "Gael5Soy",
 	"description": "Inspect any in-game sprite with a crosshair and instantly find, download, and toggle Texture Packs that modify it.",
+	"dependencies": [ [
 	"dependencies": [
 		{
 			"id": "geode.texture-loader",
-			"version": ">=v1.8.0",
+			"version": ">=v1.12.0",
 			"importance": "required"
 		}
 	],
