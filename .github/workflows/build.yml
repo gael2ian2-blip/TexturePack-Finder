@@ -31,7 +31,8 @@ jobs:
         with:
           sdk: "6.1.0"
           target: ${{ matrix.config.target }}
+          package: true
       - uses: actions/upload-artifact@v4
         with:
-          name: gael5soy.texturepack-finder-${{ matrix.config.target }}.geode
-          path: ${{ steps.build.outputs.build-output }}
+          name: gael5soy.texturepack-finder-${{ matrix.config.target }}
+          path: build/*.geode
