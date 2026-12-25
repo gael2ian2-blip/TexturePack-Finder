@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build ${{ matrix.config.target }}
@@ -26,13 +29,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build Mod
-        id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           sdk: "6.1.0"
           target: ${{ matrix.config.target }}
-          package: true
-      - uses: actions/upload-artifact@v4
+      - name: Rename Geode File
+        shell: bash
+        run: |
+          FILE=$(find . -name "*.geode" | head -n 1)
+          mv "$FILE" "gael5soy.texturepack-finder-${{ matrix.config.target }}.geode"
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: gael5soy.texturepack-finder-${{ matrix.config.target }}
-          path: build/*.geode
+          tag_name: latest
+          name: Latest Build
+          files: gael5soy.texturepack-finder-${{ matrix.config.target }}.geode
