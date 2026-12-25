@@ -36,8 +36,9 @@ jobs:
       - name: Package Geode Mod
         shell: bash
         run: |
-          BUILD_DIR=$(find . -maxdepth 2 -type d -name "build*" | head -n 1)
-          geode package new "$BUILD_DIR" -o "gael5soy.texturepack-finder-${{ matrix.config.target }}.geode"
+          BIN=$(find . -type f \( -name "TexturePackFinder.dll" -o -name "libTexturePackFinder.so" -o -name "libTexturePackFinder.dylib" \) | head -n 1)
+          echo "Found binary: $BIN"
+          geode package new . --binary "$BIN" -o "gael5soy.texturepack-finder-${{ matrix.config.target }}.geode"
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
         with:
